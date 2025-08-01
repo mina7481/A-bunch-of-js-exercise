@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+     <style>
+        table {
+         border-collapse: collapse;
+         text-align: center;
+        }
+        table *{
+            border: 1px solid black;
+        }
+    </style>
+</head>
+<body>
+    <script>
+        var stName=prompt('Enter your name:');
+        var stFamily=prompt('Enter your family:');
+        var stAge=Number(prompt('Enter your age:'));
+        var stNum1=Number(prompt('Enter your num1:'));
+        var stNum2=Number(prompt('Enter your num2:'));
+        var stNum3=Number(prompt('Enter your num3:'));
+         
+              document.write(
+            ` 
+   <table>
+        <thead>
+            <tr>
+            <th>Name</th>
+            <th>Family</th>
+            <th>Age</th>
+            <th>Average</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+             <td>${stName}</td>
+             <td>${stFamily}</td>
+             <td>${stAge}</td>
+             <td>${(stNum1+stNum2+stNum3)/3}</td>
+             </tr>
+        </tbody>
+    </table>
+    `
+        );
+    </script>
+</body>
+</html>

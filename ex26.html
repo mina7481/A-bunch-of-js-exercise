@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <button id="btn">action</button>
+    <h1 id="res"></h1>
+
+    <script>
+        const btn=document.getElementById("btn");
+        const res=document.getElementById("res");
+
+        btn.addEventListener('click',function(){
+            for(let i=1;i<=10;i++){
+                for(let j=1;j<=i;j++){
+                    res.innerText +=`${j}`;
+                }
+                res.innerHTML +=`<br>`
+            }
+        })
+    </script>
+</body>
+</html>

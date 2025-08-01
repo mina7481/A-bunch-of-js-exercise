@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1 id="res">00</h1>
+
+    <script>
+        const res=document.getElementById("res");
+         var count=0;
+         var temp=null;
+         let addZero=(n)=>{
+            if(n<10)
+            return "0"+n
+            return n
+         }
+        function counter(){
+            if(count<20){
+                   count++;  
+            res.innerText=`${addZero(count)}`
+            }else{
+                clearInterval(temp)
+            }
+         
+        }
+        temp=setInterval(counter,1000 );
+    </script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="/bootstrap-5.3.7-dist/css/bootstrap.min.css">
+    <style>
+        .blue{
+            background-color: aqua;
+        }
+        .yellow{
+            background-color: rgba(255, 255, 0, 0.815);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="row justify-content-center ">
+            <div class="col-10">
+                <table class="table table-striped table-bordered text-center">
+                   <tbody id="res">
+                    
+                   </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        var res=document.getElementById("res");
+        var tableRow="";
+        for(let i=1;i<=10;i++){
+            if(i%2==0){
+                tableRow="<tr class='blue'>";
+            }else{
+                tableRow="<tr class='yellow'>";
+            }
+            for(let j=1;j<=10;j++){
+                tableRow+=`<td>${i}*${j}=${i*j}</td>`;
+            }
+            tableRow+="</tr>";
+            res.innerHTML+=tableRow;
+        }
+    </script>
+    <script src="/bootstrap-5.3.7-dist/js/bootstrap.bundle.js"></script>
+</body>
+</html>

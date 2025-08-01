@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="/bootstrap-5.3.7-dist/css/bootstrap.min.css">
+   
+
+ 
+</head>
+
+<body>
+    <div class="container mt-2">
+        <div class="row justify-content-center">
+            <div class="row">
+                <div class="col-12 d-grid gap-2">
+                    <button class="btn btn-success" type="button" id="btn">Button</button>
+                </div>
+                
+                <div class="col-12 mt-2">
+                    <table id="table" class="table table-hover table-striped text-center" >
+                        <thead class="table-dark">
+                            <tr>
+                                <td id="id">Id</td>
+                                <td id="name">Name</td>
+                                <td id="fam">Familly</td>
+                                <td id="num">Number</td>
+                                <td id="avg">Avarage</td>
+                            </tr>
+                        </thead>
+                        <tbody id="tbody">
+                             
+                        </tbody>
+                    </table>
+                
+                </div>
+               
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        const btn=document.getElementById("btn");
+        const tbody=document.getElementById("tbody")
+        var stId=1;
+        var stName="";
+        var stFam="";
+        var stAvg=0;
+        var num=0;
+        var sumAvg=0;
+          
+        let addstudent=()=>{
+          stName=prompt("Enter your name:");
+          stFam=prompt("Enter your family :");
+          stAvg=prompt("Enter your grades or e:");
+          sumAvg=0;
+          num=0;
+          while(stAvg !="e"){
+            num++;
+            sumAvg+=Number(stAvg); 
+             stAvg=prompt("Enter your grades or e:");
+          }
+        
+          tbody.innerHTML+=`
+          <tr>
+            <td>${stId}</td>
+            <td>${stName}</td>
+            <td>${stFam}</td>
+            <td>${num}</td>
+            <td>${sumAvg}</td>
+         </tr>
+          `; 
+         
+          stId++;
+        }
+
+        btn.addEventListener('click',function(){
+           addstudent();
+            
+        });
+    </script>
+    <script src="/bootstrap-5.3.7-dist/js/bootstrap.bundle.js"></script>
+</body>
+
+</html>

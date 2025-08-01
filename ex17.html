@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <button onclick="change()" id="btnCh">change image</button>
+    <img src="/img/ka (12).jpg" alt="" width="300px" id="img">
+
+    <script>
+        var btn=document.getElementById("btnCh");
+        const img=document.getElementById("img")
+
+        function change(){
+            console.log(img)
+            if(img.src=="http://127.0.0.1:5500/img/ka%20(12).jpg"){
+                img.src="/img/ka (11).jpg"
+            }else{
+                 img.src="/img/ka (12).jpg"
+            }
+            
+        } 
+    </script>
+</body>
+</html>

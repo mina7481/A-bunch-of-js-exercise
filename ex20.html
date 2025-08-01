@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <button id="btnAdd">count</button>
+    <h1 id="res"></h1>
+
+    <script>
+        var btn=document.getElementById("btnAdd");
+        var result=document.getElementById("res");
+        var count=0;
+         
+        btn.addEventListener('click',function(){
+            if(count<=10){
+              result.innerText=count++
+            }else{
+                result.innerText="Error"
+            }
+           
+        })
+    </script>
+</body>
+</html>

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <button id="btnStart">start</button>
+    <button id="btnClose" disabled>stop</button>
+    <h1 id="res">00</h1>
+
+    <script>
+       
+        const btnStrt=document.getElementById("btnStart");
+         const btnCls=document.getElementById("btnClose");
+        const result=document.getElementById("res");
+        var temp=null;
+        var counter=0;
+        let addZero=(n)=>{
+            if(n<10)
+            return "0"+n;
+            return n 
+        }
+       function add(){
+        counter++;
+        result.innerText=`${addZero(counter)}`
+       }
+       btnStrt.onclick=function(){
+        temp=setInterval(add,100);
+        btnStrt.disabled=true;
+        btnCls.disabled=false;
+       }
+       btnCls.onclick=function(){
+        clearInterval(temp);
+        btnCls.disabled=true;
+        btnStrt.disabled=false;
+       }
+      
+
+     
+    </script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        var name=prompt("enter your name");
+        var fam=prompt("enter your family");
+        var res=confirm("do you want to print?");
+
+        if(res==1){
+            document.write(`
+            <h1 style='color:green'>${name} ${fam}</h1>
+            `)
+        }
+    </script>
+</body>
+</html>

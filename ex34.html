@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="/bootstrap-5.3.7-dist/css/bootstrap.min.css">
+</head>
+<body class="bg-secondary p-5">
+    <div class="fluid">
+        <div class="row justify-content-center mt-2  align-item-center">
+            <div class="col-8 bg-light display-6 text-center m-5 p-3 ">Make Random Color
+
+                 <div class="row justify-content-center">
+                    <div class="col-10  border border-dark rounded py-5" id="chColor"></div>
+                    <button class="col-10 rounded bg-dark m-2 text-light" id="btn">change Color</button>
+                 </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const btn=document.getElementById("btn");
+        const change=document.getElementById("chColor");
+        const arrayColor=["0","1","2","3","4","5","6","7","8","9","a","b","c","d","e","f"];
+        let makeRandomColor=()=>{
+            let color="";
+            let c1=arrayColor[math.floor(math.random()*16)];
+            let c2=arrayColor[math.floor(math.random()*16)];
+            let c3=arrayColor[math.floor(math.random()*16)];
+             color="#"+c1+c2+c3;
+             return color;
+            
+        }
+        btn.addEventListener('click',function(){
+            console.log(makeRandomColor())
+           change.style.backgroundColor=makeRandomColor();
+        });
+    </script>
+
+    <link rel="stylesheet" href="/bootstrap-5.3.7-dist/js/bootstrap.bundle.js">
+</body>
+</html>

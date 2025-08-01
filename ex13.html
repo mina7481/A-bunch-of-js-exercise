@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="/bootstrap-5.3.7-dist/css/bootstrap.min.css">
+    
+</head>
+
+<body>
+    <div class="row">
+        <div class="col-md-8 mx-auto mt-5" >
+
+            <div class="input-group flex-nowrap mb-2">
+                <input type="text" class="form-control" id="name" placeholder="name"
+                    aria-describedby="addon-wrapping">
+            </div>
+            <div class="input-group flex-nowrap mb-2">
+                <input type="text" class="form-control" id="family" placeholder="family"
+                    aria-describedby="addon-wrapping">
+            </div>
+            <div class="input-group flex-nowrap">
+                <input type="text" class="form-control" id="email" placeholder="email"
+                    aria-describedby="addon-wrapping">
+            </div>
+            <div class="d-grid gap-2">
+               <button class="btn btn-success mt-2" type="button " onclick="showinfo()">show</button>
+            </div>
+             <table class="table table-striped  mt-2 ">
+               <thead class="table-dark">
+                <tr>
+                    <th>#</th>
+                    <th>Name</th>
+                    <th>Family</th>
+                    <th>Email</th>
+                    <th>picture</th>
+                </tr>
+               </thead>
+               <tbody id="tbody">
+               
+               </tbody>
+             </table>
+
+        </div>
+    </div>
+      
+
+    <script>
+        var inpname=document.getElementById("name");
+        var inpfam=document.getElementById("family");
+        var inpem=document.getElementById("email");
+        var body=document.getElementById("tbody")
+        var id=1;
+        var checkfilds=()=>{
+            if(inpname.value=="" || inpfam.value=="" || inpem.value==""){
+                return false;
+            }else{
+                return true;
+            }
+        }
+        var clearfilds=()=>{
+            inpname.value="";
+            inpfam.value="";
+            inpem.value="";
+        }
+       function showinfo(){
+            if(checkfilds()){
+                body.innerHTML+=`
+                 <tr>
+                    <td>${id}</td>
+                    <td>${inpname.value}</td>
+                    <td>${inpfam.value}</td>
+                    <td>${inpem.value}@gmail.com</td>
+                    <td> <img src="/img/user.png" alt="" style=width:50px></td>
+                 </tr>
+                `
+
+            id++;
+            clearfilds();
+         }else{
+            alert("please fill all input!!!")
+         }
+       }
+
+    </script>
+
+    <script src="/bootstrap-5.3.7-dist/js/bootstrap.bundle.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="/bootstrap-5.3.7-dist/css/bootstrap.min.css">
+   <style>
+    .div1{
+        height: 300px;
+        width: 300px;
+       
+    }
+    .div2{
+        margin-left: 25px;
+        margin-top: 100px;
+        height: 50px;
+        width: 150px;
+    }
+   </style>
+</head>
+<body>
+    <div class="row align-items-center justify-content-center mx-auto mt-5">
+       <div class="col-8 border border-dark rounded div1 mx-auto mt-5 p-5 ">
+        <h1>Digital Clock</h1>
+         <div class="col-6 bg-dark rounded text-center div2"><h5 id="res" class="text-danger pt-3"></h5 ></div>
+       
+    </div>
+
+    <script>
+        var clockR=document.getElementById("res");
+        
+        function clock(){
+            var dt=new Date();
+            clockR.innerText=`${dt.getHours()}:${dt.getMinutes()}:${dt.getSeconds()}`
+        }
+        setInterval(clock,1000)
+    </script>
+
+    <script src="/bootstrap-5.3.7-dist/js/bootstrap.bundle.js"></script>
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="/bootstrap-5.3.7-dist/css/bootstrap.min.css">
+</head>
+
+<body class="bg-secondary">
+    <div class="container-fluid">
+        <div class="row justify-content-center align-items-center">
+            <div class="col-4">
+                <div class="col-11">
+                    <div class="row bg-light justify-content-center align-items-center mt-5 height-100vh width-300px p-5 rounded">
+                        <div class=" text-center" id="res">00 :00: 00</div>
+                        <div class="row justify-content-center">
+                            <div class="text-center">
+                                <button class="text-light bg-success rounded p-2 m-1 disabled" id="btnStrt">start</button>
+                                <button class="text-light bg-danger  rounded p-2 m-1" id="btnStop">stop</button>
+                                <button class="text-light bg-dark    rounded p-2 m-1" id="btnReset">reset</button>
+                            </div>
+                            
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        var btnStart=document.getElementById("btnStrt");
+        var btnStop=document.getElementById("btnStop");
+        var btnReset=document.getElementById("btnReset");
+        var res=document.getElementById("res");
+        var h=0;
+        var m=0;
+        var s=0;
+        var temp=null;
+        
+        let addZero=(n)=>{
+            if(n<10)
+            return "0"+n;
+            return n ;
+        }
+        let updateTimer=()=>{
+            s++;
+            if(s==60){
+                s=0;
+                m++;
+            }
+            if(m==60){
+                m=0;
+                h++;
+            }
+            res.innerHTML=`${addZero(h)}:${addZero(m)}:${addZero(s)}`;
+        }
+        let reset=()=>{
+            s=0;
+            m=0;
+            h=0;
+             res.innerHTML=`${addZero(h)}:${addZero(m)}:${addZero(s)}`;
+        }
+       btnStart.addEventListener('click',function(){
+            temp=setInterval(updateTimer,100)
+            btnStart.disabled=true;
+            
+       })
+       btnStop.addEventListener('click',function(){
+             clearInterval(temp);
+             btnStart.disabled=false;
+       })
+       btnReset.addEventListener('click',function(){
+              clearInterval(temp);
+             btnStart.disabled=false;
+             reset();
+
+       })
+        
+    </script>
+    <script src="/bootstrap-5.3.7-dist/js/bootstrap.bundle.js"></script>
+</body>
+
+</html>

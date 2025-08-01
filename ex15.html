@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <style>
+        #mainmodal{
+            background-color:  rgba(0, 0, 0, 0.341);;
+            backdrop-filter: blur(13px);
+            position: absolute;
+            display: none;
+            width: 100%;
+            height: 100vh;
+            left: 0;
+            top: 0;
+            justify-content: center;
+            align-items: center;
+        }
+        #modal{
+            background-color: white;
+            width: 300px;
+            height: 300px;
+            padding: 10px;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+    
+    <h1>sample heading...</h1>
+    <h5>Lorem ipsum dolor sit amet consectetur adipisicing elit. Deleniti vitae tempore est. Aliquid quasi, minus et accusantium distinctio praesentium, rem voluptates dignissimos enim aliquam asperiores. Reiciendis consequuntur perspiciatis sunt excepturi!</h5>
+    <hr>
+     <h6>Lorem ipsum dolor sit amet consectetur adipisicing elit. Magni omnis nobis expedita dicta ipsam, ullam tempore quod alias provident sequi illum saepe eveniet sunt eum magnam, error impedit qui praesentium?
+     Optio expedita tempora eaque adipisci. Ullam, officiis a? Deleniti illo iusto nemo magnam doloribus expedita officia molestias! Delectus, animi dolores. Repellat odio similique minima, nam alias possimus aliquam amet consectetur?
+     In nihil minima tempora quidem non ipsam illo eum, id sunt odio quia voluptatum error accusantium, obcaecati ducimus mollitia ex est nemo sequi atque iusto consequatur sapiente eaque similique! Ipsum.
+     Rem temporibus pariatur soluta voluptatum, tenetur cumque quas culpa sint omnis, veniam ipsum odit necessitatibus inventore. Debitis impedit vero adipisci voluptatum saepe facere odio quasi reprehenderit quibusdam quos, dolores placeat?
+     Aperiam facere saepe voluptate similique nam laudantium accusantium autem quae quia, temporibus blanditiis incidunt quo earum veniam. Error corrupti iste porro illum, at quisquam necessitatibus, ullam quaerat fugiat dolores magnam.
+     Neque quaerat tenetur in veniam veritatis optio labore? Tempore iure nostrum sint voluptatem cumque adipisci similique sunt vitae. Consequatur ut tempore iste rem vitae dignissimos provident natus, architecto vero quas.</h6>
+     <hr>
+     <button onclick="open()">show</button>
+     <div id="mainmodal" onclick="close()">
+        <div id="modal">
+            <button onclick="close()">close</button>
+        </div>
+     </div>
+
+     <script>
+       
+        const mainmodal=document.getElementById("mainmodal");
+        function open(){
+            mainmodal.style.display="flex";
+        }
+        function close(){
+            mainmodal.style.display="none"
+        }
+     </script>
+</body>
+</html>

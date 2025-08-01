@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body> 
+    <input type="text" placeholder="Number1" id="inp1">
+    <input type="text" placeholder="Number2" id="inp2">
+    <button id="btn">show</button>
+    <h1 id="res"></h1>
+
+    <script>
+        const inp1=document.getElementById("inp1");
+        const inp2=document.getElementById("inp2");
+        const btn=document.getElementById("btn");
+        const result=document.getElementById("res");
+        
+        let add=(a,b)=>{
+            let sum=1
+            for(let i=1;i<=b;i++){
+                sum*=a; 
+            }
+            return sum;
+        }
+
+        btn.addEventListener('click',function(){
+            
+            result.innerText=add(inp1.value,inp2.value)
+        });
+    </script>
+   
+</body>
+</html>
